@@ -1,0 +1,752 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2566">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ru" class="scroll-smooth"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1.0"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Advertalyze × ЛСР — ИИ-сериал&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root{--lsr:#C41230;--lsr-light:#fbeaee;--adv:#0F172A;--bg:#FAFAFA}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{font-family:'Manrope',system-ui;background:var(--bg)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lsr-clip{clip-path:polygon(15% 0,100% 0,100% 85%,85% 100%,0 100%,0 15%)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.fade{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.22,1,.36,1)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.fade.show{opacity:1;transform:translateY(0)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{transition:all .3s cubic-bezier(.22,1,.36,1)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px -10px rgba(196,18,48,.18)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Accordion — чистый, без полосок */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.acc-body{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s cubic-bezier(.22,1,.36,1),opacity .3s,padding .3s;padding-top:0;padding-bottom:0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.acc.open .acc-body{max-height:800px;opacity:1;padding-top:16px;padding-bottom:20px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.acc-chevron{transition:transform .25s ease}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.acc.open .acc-chevron{transform:rotate(180deg)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bar-fill{width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bar-fill.go{width:var(--w)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.phone-glow{box-shadow:0 0 60px 10px rgba(196,18,48,.15),0 20px 60px -20px rgba(15,23,42,.4)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tech-bg{background-color:var(--bg);background-image:radial-gradient(rgba(15,23,42,.05) 1px,transparent 1px);background-size:24px 24px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lsr-glow{background:radial-gradient(800px 400px at 95% -5%,rgba(196,18,48,.08),transparent 60%)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tab-jk{border:1px solid #e2e8f0;background:#fff;color:#475569;font-weight:700;transition:all .2s}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tab-jk:hover{border-color:#cbd5e1}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tab-jk.active{background:var(--lsr)!important;color:#fff!important;border-color:var(--lsr)!important}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* ЖК image crossfade */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.jk-img{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.jk-img.visible{opacity:1}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="text-slate-900 tech-bg"&gt;</p>
+<p class="p1">&lt;div class="fixed inset-0 pointer-events-none lsr-glow z-[-1]"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- HEADER --&gt;</p>
+<p class="p1">&lt;header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="max-w-[1280px] mx-auto px-4 py-3 flex items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://advertalyze.ru/" target="_blank" class="flex items-center gap-0 group shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg viewBox="0 0 200 36" class="h-6 sm:h-7" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;text x="0" y="28" fill="#0F172A" font-family="Manrope,system-ui" font-weight="800" font-size="28" letter-spacing="-0.5"&gt;Advertalyze&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;rect x="178" y="28" width="14" height="3" rx="1.5" fill="#C41230"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="h-6 w-px bg-slate-300 hidden sm:block"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hidden sm:flex gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#packages" class="px-5 py-2.5 bg-[var(--adv)] text-white rounded-xl font-semibold hover:bg-[var(--lsr)] transition-colors text-sm shadow-lg shadow-slate-900/10"&gt;Обсудить проект&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="max-w-[1280px] mx-auto px-4 lg:flex gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;aside class="hidden lg:block w-56 shrink-0 pt-10 sticky top-20 h-fit"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mb-6 px-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg viewBox="0 0 200 36" class="h-5 opacity-40" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;text x="0" y="28" fill="#0F172A" font-family="Manrope,system-ui" font-weight="800" font-size="28" letter-spacing="-0.5"&gt;Advertalyze&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;rect x="178" y="28" width="14" height="3" rx="1.5" fill="#C41230"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="space-y-1 text-sm font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#hero" class="block py-2.5 px-3 rounded-lg hover:bg-[var(--lsr-light)] hover:text-[var(--lsr)] transition"&gt;Главная&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#cases" class="block py-2.5 px-3 rounded-lg hover:bg-[var(--lsr-light)] hover:text-[var(--lsr)] transition"&gt;Опыт брендов&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#why" class="block py-2.5 px-3 rounded-lg hover:bg-[var(--lsr-light)] hover:text-[var(--lsr)] transition"&gt;Почему сейчас&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#priority" class="block py-2.5 px-3 rounded-lg hover:bg-[var(--lsr-light)] hover:text-[var(--lsr)] transition"&gt;ЖК&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#audience" class="block py-2.5 px-3 rounded-lg hover:bg-[var(--lsr-light)] hover:text-[var(--lsr)] transition"&gt;Аудитория&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#plot" class="block py-2.5 px-3 rounded-lg hover:bg-[var(--lsr-light)] hover:text-[var(--lsr)] transition"&gt;Сценарии&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#forecast" class="block py-2.5 px-3 rounded-lg hover:bg-[var(--lsr-light)] hover:text-[var(--lsr)] transition"&gt;Показатели&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#examples" class="block py-2.5 px-3 rounded-lg hover:bg-[var(--lsr-light)] hover:text-[var(--lsr)] transition"&gt;Примеры&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/aside&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="flex-1 pb-10"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- HERO --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="hero" class="pt-14 pb-16 fade"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid lg:grid-cols-2 gap-10 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider rounded-full mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="w-1.5 h-1.5 bg-[var(--lsr)] rounded-full animate-pulse"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>AI-Production Proposal</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h1 class="text-[40px] lg:text-[56px] font-extrabold leading-[1.05] tracking-tight"&gt;ЛОМАЕМ ШАБЛОНЫ:&lt;br&gt;ЛСР СЕВЕРО-ЗАПАД&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="mt-6 text-lg text-slate-600 leading-relaxed"&gt;ЛСР.Петербург станет первым девелопером в Санкт-Петербурге с собственным вертикальным сериалом. Мы создаем не рекламу, а медиаконтент, который ждут.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://vc.ru/ai/2840896-ii-serialy-neuropersonazhi-dubayskaya-mechta" target="_blank" class="inline-flex items-center gap-2 px-7 py-3.5 bg-[var(--lsr)] text-white rounded-xl font-bold hover:opacity-90 transition shadow-lg shadow-[var(--lsr)]/20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Смотреть кейсы</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M5 12h14M12 5l7 7-7 7"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="relative w-[300px] h-[580px] bg-slate-900 rounded-[44px] border-[12px] border-slate-800 overflow-hidden phone-glow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full aspect-[9/16] rounded-2xl overflow-hidden shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;iframe</p>
+<p class="p1"><span class="Apple-converted-space">    </span>src="https://www.youtube.com/embed/ePhD_oW_zF8"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title="YouTube Shorts"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>frameborder="0"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allowfullscreen</p>
+<p class="p1"><span class="Apple-converted-space">    </span>class="w-full h-full"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&gt;&lt;/iframe&gt;</p>
+<p class="p1">&lt;/a&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-slate-900/30"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute top-4 left-4 bg-[var(--lsr)] text-white text-[11px] px-3 py-1.5 rounded-lg font-bold tracking-wide flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="w-2 h-2 bg-white rounded-full animate-pulse"&gt;&lt;/span&gt;ИИ-СЕРИАЛ</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute bottom-0 left-0 right-0 p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="bg-white/10 backdrop-blur-xl rounded-2xl p-4 border border-white/10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="w-10 h-10 bg-[var(--lsr)] rounded-xl grid place-items-center text-white text-lg font-bold"&gt;1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div&gt;&lt;div class="text-white text-sm font-bold"&gt;Серия 1 · «Начало»&lt;/div&gt;&lt;div class="text-white/70 text-[11px]"&gt;ЖК Ржевский парк&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mt-3 h-1.5 w-full bg-white/10 rounded-full overflow-hidden"&gt;&lt;div class="h-full w-2/3 bg-[var(--lsr)] rounded-full animate-pulse"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between mt-2 text-[10px] text-white/50 font-medium"&gt;&lt;span&gt;00:32&lt;/span&gt;&lt;span&gt;00:48&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CASES --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="cases" class="py-14 fade"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-2 h-8 bg-[var(--lsr)] rounded-sm"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-3xl font-extrabold tracking-tight"&gt;Опыт других брендов&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid md:grid-cols-2 gap-5"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="flex justify-between items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="font-bold text-lg"&gt;ГК ФСК&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="mt-3 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Первый в России ИИ-анимационный сериал от девелопера: как недвижимость стала медиаконтентом без бюджета анимационной студии.</p>
+<p class="p1">При этом сама визуальная реализация выглядит довольно слабой и скорее тяготеет к типичному «брейнрот»-контенту — идея интересная, но исполнение пока не дотягивает до современных возможностей ИИ-визуализации. Сегодня подобные кейсы можно собирать значительно качественнее, глубже и эстетичнее, если использовать текущий стек генеративных инструментов более продуманно и с продакшн-подходом.</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a class="inline-flex items-center gap-1.5 text-[var(--lsr)] font-bold hover:underline"</p>
+<p class="p1"><span class="Apple-converted-space">         </span>href="https://rcmm.ru/press-relizy/71939-pervyj-v-rossii-ii-animacionnyj-serial-ot-developera-kak-nedvizhimost-stala-mediakontentom-bez-bjudzheta-animacionnoj-studii.html"</p>
+<p class="p1"><span class="Apple-converted-space">         </span>target="_blank"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Читать →</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="flex justify-between items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="font-bold text-lg"&gt;MR Group&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="mt-3 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Нейросети, давно ставшие неотъемлемой частью рабочих процессов, позволили команде маркетинга MR реализовать новый проект — серию мультфильмов для рекламной кампании МЫС. Это первый полноценный ИИ-проект среди российских девелоперов.</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a class="inline-flex items-center gap-1.5 text-[var(--lsr)] font-bold hover:underline"</p>
+<p class="p1"><span class="Apple-converted-space">         </span>href="https://digitaldeveloper.ru/news/marketing-sales/rnf7cg2cj1-mr-pervim-iz-rossiiskih-developerov-sozd?amp=true"</p>
+<p class="p1"><span class="Apple-converted-space">         </span>target="_blank"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Читать →</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;<span class="Apple-converted-space">       </span></p>
+<p class="p1">&lt;div class="card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="font-bold text-lg"&gt;Яндекс Путешествия&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mt-4 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Любимая всеми «цыпадрипа», которая копит на первое путешествие в своей жизни разбила сердца многих пользователей Instagram.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Плашки --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid grid-cols-2 gap-3 mt-5"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-slate-50 rounded-xl px-4 py-3 text-center flex flex-col justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="font-black text-lg leading-tight"&gt;7 500&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>подписчиков / мес</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-slate-50 rounded-xl px-4 py-3 text-center flex flex-col justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="font-black text-lg leading-tight"&gt;3 млн+&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>охват</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-slate-50 rounded-xl px-4 py-3 text-center flex flex-col justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="font-black text-lg leading-tight"&gt;ER 50%+&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>вовлеченность</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-[var(--lsr-light)] rounded-xl px-4 py-3 text-center flex flex-col justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="font-black text-[var(--lsr)] text-lg leading-tight"&gt;~0 ₽&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-[11px] font-bold text-[var(--lsr)] uppercase tracking-wide mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>медиабюджет</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Ссылки --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mt-5 flex gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a class="text-[var(--lsr)] font-bold hover:underline" href="https://www.instagram.com/reel/DWWtKDPDaTq/" target="_blank"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Reels →</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a class="text-slate-500 font-bold hover:underline" href="https://vc.ru/ai/2840896-ii-serialy-neuropersonazhi-dubayskaya-mechta" target="_blank"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Vc.ru →</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- WHY --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="why" class="py-14 fade"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-2 h-8 bg-[var(--lsr)] rounded-sm"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-3xl font-extrabold tracking-tight"&gt;Почему сейчас&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="acc-btn w-full text-left p-5 flex justify-between items-center gap-3 hover:bg-slate-50/50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-bold text-slate-800"&gt;Минимальные расходы&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="acc-chevron w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="acc-body px-5 text-sm text-slate-600 leading-relaxed"&gt;На подготовку 1 серии у нас уйдет в среднем 3-5 дней. Не нужно тратить ресурсы на поиск продакшен-команды, только наши ИИ-дизайнеры и сценаристы. А значит минимальное количество командных потерь.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="acc-btn w-full text-left p-5 flex justify-between items-center gap-3 hover:bg-slate-50/50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-bold text-slate-800"&gt;Динамика покупки&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="acc-chevron w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="acc-body px-5 text-sm text-slate-600 leading-relaxed"&gt;По данным «Авито Недвижимости» за 2026 год, в Санкт-Петербурге на первичном рынке жилья наибольшей популярностью пользовался Невский район (18,6%). Самой активной категорией покупателей стали молодые люди 25-34 лет.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="acc-btn w-full text-left p-5 flex justify-between items-center gap-3 hover:bg-slate-50/50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-bold text-slate-800"&gt;Масштабируемость&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="acc-chevron w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="acc-body px-5 text-sm text-slate-600 leading-relaxed"&gt;Формат сериала легко масштабируется за счёт дистрибуции на дополнительные площадки. Помимо Instagram, мы можем расширять охваты через TikTok, YouTube Shorts и другие соцсети, адаптируя контент под особенности каждой платформы и кратно увеличивая суммарные охваты.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="acc-btn w-full text-left p-5 flex justify-between items-center gap-3 hover:bg-slate-50/50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-bold text-slate-800"&gt;Виральность&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="acc-chevron w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="acc-body px-5 text-sm text-slate-600 leading-relaxed"&gt;Короткие сюжетные видео с элементами сторителлинга и ИИ-производства изначально заточены под виральное распространение. Такой контент лучше подхватывается алгоритмами платформ, чаще попадает в рекомендации и обеспечивает органический рост просмотров без пропорционального увеличения бюджета.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PRIORITY ЖК --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="priority" class="py-14 fade"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-2 h-8 bg-[var(--lsr)] rounded-sm"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-3xl font-extrabold tracking-tight"&gt;Приоритетные ЖК&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-wrap gap-2.5 mb-8" id="jk-tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="mile" data-img="https://www.lsr.ru/upload/iblock/4f4/morskaya_milya_mainpage_min.jpg" class="tab-jk px-5 py-2.5 rounded-xl shadow-sm active"&gt;Морская миля&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="rjev" data-img="https://www.lsr.ru/upload/iblock/b57/rzhevskiy_park_mainpage_min.jpg" class="tab-jk px-5 py-2.5 rounded-xl shadow-sm"&gt;Ржевский парк&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="oktyabr" data-img="https://www.lsr.ru/upload/iblock/d7e/oktyabrskaya_nab_mainpage_min.jpg" class="tab-jk px-5 py-2.5 rounded-xl shadow-sm"&gt;Октябрьская наб.&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="zerk" data-img="https://www.lsr.ru/upload/iblock/097/zerkalnyy_ruchey_mainpage_min.jpg" class="tab-jk px-5 py-2.5 rounded-xl shadow-sm"&gt;Зеркальный ручей&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="neva" data-img="https://www.lsr.ru/upload/iblock/eeb/neva_residence_mainpage_min.jpg" class="tab-jk px-5 py-2.5 rounded-xl shadow-sm"&gt;Нева Резиденс&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid lg:grid-cols-2 gap-6 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-8 bg-white border border-slate-200 rounded-[24px] min-h-[240px] shadow-sm relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[var(--lsr)] to-[#E8476A]"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div data-pane="mile"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2 mb-4"&gt;&lt;div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"&gt;&lt;/div&gt;&lt;span class="text-xs text-emerald-600 font-bold uppercase tracking-wider"&gt;Заселение · дом 6&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-extrabold text-2xl mb-3"&gt;ЖК «Морская миля»&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 leading-relaxed"&gt;Удачный момент для сторителлинга: герои переезжают из съемного жилья в свою квартиру у воды. Близость к КАД и хорошо выстроенная инфраструктура усиливают ценность предложения.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-6 inline-flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-500"&gt;12 серий × 60 сек&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div data-pane="rjev" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2 mb-4"&gt;&lt;div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"&gt;&lt;/div&gt;&lt;span class="text-xs text-emerald-600 font-bold uppercase tracking-wider"&gt;Заселение · дом 4&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-extrabold text-2xl mb-3"&gt;ЖК «Ржевский парк»&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 leading-relaxed"&gt;Парковая среда и семейная инфраструктура. Сценарий строится вокруг выбора «район для жизни»: переезд с ребенком, ипотека и уверенность в будущем.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-6 inline-flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-500"&gt;12 серий × 60 сек&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div data-pane="oktyabr" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2 mb-4"&gt;&lt;div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"&gt;&lt;/div&gt;&lt;span class="text-xs text-emerald-600 font-bold uppercase tracking-wider"&gt;Заселение · дом 6&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-extrabold text-2xl mb-3"&gt;ЖК «Октябрьская набережная»&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 leading-relaxed"&gt;Видовые квартиры в сильной локации. Акцент на статус и инвестиционную логику: «платить за аренду» vs «фиксировать стоимость владения».&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-6 inline-flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-500"&gt;12 серий × 60 сек&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div data-pane="zerk" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2 mb-4"&gt;&lt;div class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"&gt;&lt;/div&gt;&lt;span class="text-xs text-amber-600 font-bold uppercase tracking-wider"&gt;Старт продаж&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-extrabold text-2xl mb-3"&gt;ЖК «Зеркальный ручей»&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 leading-relaxed"&gt;Для FOMO-механики: «успеть по стартовой цене». Мы усиливаем ощущение момента — серия за серией подводим к решению купить сейчас.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-6 inline-flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-500"&gt;8–12 серий × 60 сек&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div data-pane="neva" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2 mb-4"&gt;&lt;div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"&gt;&lt;/div&gt;&lt;span class="text-xs text-blue-600 font-bold uppercase tracking-wider"&gt;Премиум&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-extrabold text-2xl mb-3"&gt;ЖК «Нева Резиденс»&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 leading-relaxed"&gt;Для аудитории с высоким доходом: архитектура, приватность, «жизнь на уровне». История строится вокруг выбора «правильного жилья» и статуса владения.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-6 inline-flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-500"&gt;8 серий × 60 сек&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Рендер ЖК — переключается вместе с табами --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="aspect-[16/10] rounded-[24px] overflow-hidden border border-slate-200 bg-slate-100 shadow-lg relative" id="jk-render"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img data-render="mile"<span class="Apple-converted-space">    </span>class="jk-img visible object-cover w-full h-full" src="https://cdn.static.lsr.ru/upload/kelnik.estate/6fb/tx4l6ap8cwlqzcgmsq7ay9gszg5etvo6/MM_metro_2560%D1%851440.jpg" alt="Морская миля"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img data-render="rjev"<span class="Apple-converted-space">    </span>class="jk-img object-cover w-full h-full" src="https://cdn.static.lsr.ru/upload/kelnik.estate/3ce/lv9voeojpc81cg94gdtm73dpcpco0xbe/Rje_03_new.jpg" alt="Ржевский парк"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img data-render="oktyabr" class="jk-img object-cover w-full h-full" src="https://cdn.static.lsr.ru/upload/kelnik.estate/53c/qjcfhld2c47qwd84ntfhzfngsqy3hq0n/2560%D1%851440%20(7).jpg" alt="Октябрьская набережная"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img data-render="zerk"<span class="Apple-converted-space">    </span>class="jk-img object-cover w-full h-full" src="https://cdn.static.lsr.ru/upload/kelnik.estate/a19/h6mo9cz444ltpggauqmjvoi01y58l85y/ZR_03.jpg" alt="Зеркальный ручей"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img data-render="neva"<span class="Apple-converted-space">    </span>class="jk-img object-cover w-full h-full" src="https://cdn.static.lsr.ru/upload/kelnik.estate/b2a/5u5thwlkzn7d15q6wwbydtsha7pgwbcl/2560x1440px%20(1).jpg" alt="Нева Резиденс"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- AUDIENCE --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="audience" class="py-14 fade"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-2 h-8 bg-[var(--lsr)] rounded-sm"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-3xl font-extrabold tracking-tight"&gt;Аудитория&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid md:grid-cols-2 gap-5"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card bg-white border-2 border-[var(--lsr)] rounded-2xl shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="font-bold text-lg"&gt;Молодые семьи и специалисты&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="text-xs font-bold text-[var(--lsr)] uppercase tracking-wider mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>25–40 лет · основной фокус</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mt-4 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Покупают первое жилье или расширяются, используя ипотеку и материнский капитал. Ищут современные ЖК с инфраструктурой.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card bg-white border-2 border-[var(--lsr)] rounded-2xl shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="font-bold text-lg"&gt;Региональные покупатели&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="text-xs font-bold text-[var(--lsr)] uppercase tracking-wider mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Переезд в СПб · основной фокус</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mt-4 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Люди, переезжающие из других регионов России в Санкт-Петербург в поисках карьерного роста и стабильности.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card bg-white border rounded-2xl shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="font-bold text-lg text-slate-700"&gt;Инвесторы&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mt-4 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Приобретают недвижимость на стадии строительства для последующей перепродажи или сдачи в аренду, так как ЛСР — надежный застройщик с высокой доходностью.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card bg-white border rounded-2xl shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="font-bold text-lg text-slate-700"&gt;Покупатели «бизнес-класса»&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mt-4 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Люди с доходом выше среднего, ищущие жилье в престижных районах с уникальной архитектурой и хорошим видом.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- PLOT --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="plot" class="py-14 fade"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-2 h-8 bg-[var(--lsr)] rounded-sm"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-3xl font-extrabold tracking-tight"&gt;Сценарные линии&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid md:grid-cols-2 gap-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="acc-btn w-full text-left p-6 flex justify-between items-center gap-4 hover:bg-slate-50/50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-bold text-lg"&gt;Сюжет А — «Переезд»&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="acc-chevron w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="acc-body px-6 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Молодая семья с маленьким ребенком переезжает из провинции в Санкт-Петербург. Муж — специалист среднего уровня (120–150 тыс ₽/мес), жена в декрете. Аренда — 50–60 тыс (&gt;50% дохода).</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;Каждое списание — деньги «в никуда». Они сравнивают аренду с ипотекой и понимают: платеж сопоставим, но ведет к собственному жилью. Финал: либо «временно», либо своя квартира.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="acc-btn w-full text-left p-6 flex justify-between items-center gap-4 hover:bg-slate-50/50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-bold text-lg"&gt;Сюжет Б — «Собака из приюта»&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="acc-chevron w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="acc-body px-6 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Девушка после университета, первая работа в СПб. Снимает квартиру, привязывается к собаке из приюта — но арендодатель запрещает животных.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;&lt;br&gt;Копит на первый взнос. Финал: забирает собаку и открывает дверь уже своей квартиры. Дом — это свобода быть собой.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="acc-btn w-full text-left p-6 flex justify-between items-center gap-4 hover:bg-slate-50/50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-bold text-lg"&gt;Сюжет В — «Соседи»&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="acc-chevron w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="acc-body px-6 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Несколько героев из разных квартир в одном ЖК — молодая пара, фрилансер, инвестор, семья с ребёнком. Через короткие сцены показывается их повседневная жизнь, пересечения и микроистории, что создаёт ощущение «живого» дома и усиливает эффект узнавания. Истории можно придумать абсолютно разного характера, как в сериале «Саша / Таня», «Универ: Новая общага» и т.д., которые давно были выпущены на телеэкранах. Основа всего — независимость сюжетов. Мы можем публиковать столько историй в рамках одного сериала, сколько нам захочется.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="acc card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="acc-btn w-full text-left p-6 flex justify-between items-center gap-4 hover:bg-slate-50/50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-bold text-lg"&gt;Сюжет Г — «Любовь и голуби»&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="acc-chevron w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;&lt;path d="M6 9l6 6 6-6"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="acc-body px-6 text-sm text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>История пары, которая проходит этапы отношений через призму жилья: от свиданий и совместной аренды с её ограничениями — к осознанию необходимости «своего места». Далее — поиск квартиры, обсуждение будущего и выбор ЖК, где через бытовые сцены нативно раскрываются его преимущества. Финал — переезд в собственную квартиру как символ нового этапа отношений, с возможностью продолжения истории.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="mt-5 text-xs text-slate-500 font-medium"&gt;* Описание сюжетов носит ознакомительный характер и может быть уточнено после брифа с Заказчиком.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- FORECAST --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="forecast" class="py-14 fade"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-2 h-8 bg-[var(--lsr)] rounded-sm"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-3xl font-extrabold tracking-tight"&gt;Плановые показатели&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1">&lt;div class="flex flex-wrap gap-4 mb-8 text-sm font-bold text-slate-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label class="flex items-center gap-2 cursor-pointer select-none px-4 py-2.5 rounded-xl border-2 transition-all peer-checked:bg-red-50"</p>
+<p class="p1"><span class="Apple-converted-space">         </span>id="label-inst"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="checkbox" class="platform accent-[var(--lsr)]" value="inst" checked&gt; Instagram</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label class="flex items-center gap-2 cursor-pointer select-none px-4 py-2.5 rounded-xl border-2 transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">         </span>id="label-yt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="checkbox" class="platform accent-[var(--lsr)]" value="yt"&gt; YouTube Shorts</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label class="flex items-center gap-2 cursor-pointer select-none px-4 py-2.5 rounded-xl border-2 transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">         </span>id="label-tt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="checkbox" class="platform accent-[var(--lsr)]" value="tt"&gt; TikTok</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/label&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Множитель --&gt;</p>
+<p class="p1">&lt;div class="flex items-center gap-3 mb-6" id="multiplierBadge"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-500" id="multLabel"&gt;×1&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span class="text-xs text-slate-400" id="multHint"&gt;добавьте площадку — охват вырастет в 1.5×&lt;/span&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Слайдер --&gt;</p>
+<p class="p1">&lt;div class="mb-2 flex justify-between text-xs font-bold text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;1 ролик&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span id="epLabel" class="text-slate-700 text-sm"&gt;1 ролик&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;12 роликов&lt;/span&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;input type="range" id="episodes" min="1" max="12" value="1"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>class="w-full mb-8 accent-[var(--lsr)] h-2 rounded-full cursor-pointer"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Результат --&gt;</p>
+<p class="p1">&lt;div class="flex items-end gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="text-4xl font-black text-[var(--lsr)] tabular-nums transition-all duration-300" id="reachOutput"&gt;30 000&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="text-sm text-slate-500 pb-1"&gt;просмотров&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const BASE_PER_EPISODE = 30000;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const slider <span class="Apple-converted-space">    </span>= document.getElementById('episodes');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const output <span class="Apple-converted-space">    </span>= document.getElementById('reachOutput');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const epLabel<span class="Apple-converted-space">    </span>= document.getElementById('epLabel');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const multLabel<span class="Apple-converted-space">  </span>= document.getElementById('multLabel');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const multHint <span class="Apple-converted-space">  </span>= document.getElementById('multHint');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const checkboxes = document.querySelectorAll('.platform');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function recalc() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const episodes<span class="Apple-converted-space">  </span>= parseInt(slider.value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const platforms = [...checkboxes].filter(c =&gt; c.checked).length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ×1 → ×1.5 → ×2</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const multiplier = platforms &lt;= 1 ? 1 : platforms === 2 ? 1.5 : 2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const total = Math.round(BASE_PER_EPISODE * episodes * multiplier);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Анимация числа</p>
+<p class="p1"><span class="Apple-converted-space">    </span>output.textContent = total.toLocaleString('ru-RU');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>output.classList.remove('scale-105');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>void output.offsetWidth;<span class="Apple-converted-space">          </span>// reflow</p>
+<p class="p1"><span class="Apple-converted-space">    </span>output.classList.add('scale-105');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(() =&gt; output.classList.remove('scale-105'), 200);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Подпись слайдера</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const word = episodes === 1 ? 'ролик' : episodes &lt; 5 ? 'ролика' : 'роликов';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>epLabel.textContent = episodes + ' ' + word;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Бейдж множителя</p>
+<p class="p1"><span class="Apple-converted-space">    </span>multLabel.textContent = '×' + multiplier;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (multiplier &gt; 1) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>multLabel.classList.add('bg-[var(--lsr)]', 'text-white');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>multLabel.classList.remove('bg-slate-100', 'text-slate-500');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>multHint.textContent = platforms === 3</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 'все площадки подключены — максимальный охват'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: 'ещё +1 площадка = ×2';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>multLabel.classList.remove('bg-[var(--lsr)]', 'text-white');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>multLabel.classList.add('bg-slate-100', 'text-slate-500');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>multHint.textContent = 'добавьте площадку';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Подсветка лейблов</p>
+<p class="p1"><span class="Apple-converted-space">    </span>checkboxes.forEach(cb =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const label = cb.closest('label');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (cb.checked) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label.style.borderColor = '#C41230';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label.style.background<span class="Apple-converted-space">  </span>= '#fbeaee';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label.style.borderColor = '#e2e8f0';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label.style.background<span class="Apple-converted-space">  </span>= '#fff';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>slider.addEventListener('input', recalc);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>checkboxes.forEach(cb =&gt; cb.addEventListener('change', recalc));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>recalc();<span class="Apple-converted-space">            </span>// init</p>
+<p class="p1">})();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="mt-4 text-xs text-slate-500 font-medium"&gt;* Примерные прогнозируемые показатели на основе кейсов.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Примеры небрендовых проектов --&gt;</p>
+<p class="p1">&lt;!-- Примеры роликов --&gt;</p>
+<p class="p1">&lt;section class="py-16 fade"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="flex items-start gap-3 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="w-2 h-10 bg-[var(--lsr)] rounded-sm mt-1"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="text-3xl font-extrabold tracking-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Примеры роликов</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="mt-4 text-sm text-slate-600 leading-relaxed max-w-3xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Сериальный контент стал одним из самых вирусных форматов в соцсетях — от анимационных историй до документальных и гибридных проектов.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Генеративные инструменты снизили стоимость продакшна и позволили масштабировать тестирование форматов.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Небольшие блоги (до 7 000 подписчиков) за месяц суммарно собрали около</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="font-bold text-[var(--lsr)]"&gt;800 млн просмотров&lt;/span&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>выпустив до 10 000 коротких роликов.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="grid md:grid-cols-3 gap-6"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="https://www.instagram.com/reel/DU6cMg7DAQL/"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>target="_blank"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:border-[var(--lsr)]/40 transition flex flex-col"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="aspect-[9/16] bg-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;iframe class="w-full h-full"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>src="https://www.instagram.com/reel/DU6cMg7DAQL/embed"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>frameborder="0"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scrolling="no"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>allowfullscreen&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="p-5 flex flex-col gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="font-bold text-base text-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Сюжетный короткий формат</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex-1 bg-slate-50 rounded-xl py-2 px-3 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-semibold text-sm"&gt;1.2M&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-[10px] text-slate-400 uppercase"&gt;views&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex-1 bg-slate-50 rounded-xl py-2 px-3 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-semibold text-sm"&gt;12K&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-[10px] text-slate-400 uppercase"&gt;subs&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="https://www.instagram.com/reel/DVqNfyFjc2U/"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>target="_blank"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>class="bg-[var(--adv)] text-white border border-slate-800 rounded-3xl overflow-hidden shadow-xl transform md:-translate-y-2 flex flex-col"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="aspect-[9/16] bg-slate-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;iframe class="w-full h-full"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>src="https://www.instagram.com/reel/DVqNfyFjc2U/embed"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>frameborder="0"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scrolling="no"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>allowfullscreen&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="p-5 flex flex-col gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="font-bold text-base"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Драматический мини-сериал</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex-1 bg-white/10 rounded-xl py-2 px-3 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-semibold text-sm"&gt;200K&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-[10px] text-white/60 uppercase"&gt;views&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex-1 bg-white/10 rounded-xl py-2 px-3 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-semibold text-sm"&gt;3K&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-[10px] text-white/60 uppercase"&gt;subs&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="https://www.instagram.com/reel/DWbgv3cjHcI/"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>target="_blank"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:border-[var(--lsr)]/40 transition flex flex-col"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="aspect-[9/16] bg-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;iframe class="w-full h-full"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>src="https://www.instagram.com/reel/DWbgv3cjHcI/embed"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>frameborder="0"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scrolling="no"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>allowfullscreen&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/iframe&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="p-5 flex flex-col gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="font-bold text-base text-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Нарративный вирусный формат</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex-1 bg-slate-50 rounded-xl py-2 px-3 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-semibold text-sm"&gt;876K&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-[10px] text-slate-400 uppercase"&gt;views&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex-1 bg-slate-50 rounded-xl py-2 px-3 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-semibold text-sm"&gt;18K&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-[10px] text-slate-400 uppercase"&gt;subs&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-[11px] text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>+100% growth since 13.02</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- FOOTER --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="mt-10 py-10 border-t border-slate-200 flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center justify-center gap-6 mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="https://advertalyze.ru/" target="_blank" class="opacity-60 hover:opacity-100 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg viewBox="0 0 200 36" class="h-5" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;text x="0" y="28" fill="#0F172A" font-family="Manrope,system-ui" font-weight="800" font-size="28" letter-spacing="-0.5"&gt;Advertalyze&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;rect x="178" y="28" width="14" height="3" rx="1.5" fill="#C41230"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-px h-4 bg-slate-300"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-1 opacity-60"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-xs font-medium text-slate-500"&gt;Северо-Запад · Предложение по ИИ-сериалу · 2026&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// Fade in</p>
+<p class="p1">const io = new IntersectionObserver(es =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>es.forEach(e =&gt; { if (e.isIntersecting) e.target.classList.add('show') });</p>
+<p class="p1">}, { threshold: .08 });</p>
+<p class="p1">document.querySelectorAll('.fade').forEach(el =&gt; io.observe(el));</p>
+<p class="p2"><br></p>
+<p class="p1">// Accordion — чистый toggle</p>
+<p class="p1">document.querySelectorAll('.acc-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const acc = btn.closest('.acc');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (acc) acc.classList.toggle('open');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// Tabs ЖК — подсветка + смена рендера</p>
+<p class="p1">document.querySelectorAll('.tab-jk').forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>b.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tabId = b.dataset.tab;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Подсветка таба</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.tab-jk').forEach(x =&gt; x.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>b.classList.add('active');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Смена текстовой панели</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('[data-pane]').forEach(p =&gt; p.classList.add('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pane = document.querySelector('[data-pane="' + tabId + '"]');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (pane) pane.classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Смена рендера (crossfade)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.jk-img').forEach(img =&gt; img.classList.remove('visible'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const render = document.querySelector('[data-render="' + tabId + '"]');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (render) render.classList.add('visible');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// Progress bars</p>
+<p class="p1">const barObserver = new IntersectionObserver(es =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>es.forEach(e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (e.isIntersecting) e.target.querySelectorAll('.bar-fill').forEach(b =&gt; b.classList.add('go'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}, { threshold: .35 });</p>
+<p class="p1">const barsEl = document.getElementById('bars');</p>
+<p class="p1">if (barsEl) barObserver.observe(barsEl);</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
